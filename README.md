@@ -16,7 +16,7 @@ En haut de `script.js` :
 
 ```js
 const CONFIG = {
-  youtubeUrl: "https://www.youtube.com/",   // lien de la chaîne YouTube
+  youtubeUrl: "https://www.youtube.com/@faceamaliklepodcast", // lien de la chaîne YouTube
   contactEmail: "contact@example.com",      // adresse qui reçoit les propositions d'invités
 };
 ```

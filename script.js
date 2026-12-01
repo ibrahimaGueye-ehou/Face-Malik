@@ -5,7 +5,7 @@
    e-mail qui recevra les propositions d'invités.
    ========================================================================== */
 const CONFIG = {
-  youtubeUrl: "https://www.youtube.com/", // ex. "https://www.youtube.com/@FaceAMalik"
+  youtubeUrl: "https://www.youtube.com/@faceamaliklepodcast",
   contactEmail: "contact@example.com",     // ex. "contact@faceamalik.fr"
 };
 
@@ -15,6 +15,30 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- YouTube links ---------- */
   document.querySelectorAll(".js-youtube").forEach((a) => {
     a.href = CONFIG.youtubeUrl;
+  });
+
+  /* ---------- Lecteur vidéo (chargé au clic) ---------- */
+  document.querySelectorAll(".js-player").forEach((player) => {
+    player.addEventListener("click", (e) => {
+      if (player.classList.contains("is-playing")) return;
+      e.preventDefault();
+      const id = player.dataset.videoId;
+      const screen = player.querySelector(".player-screen");
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = "FACE À MALIK — épisode";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      screen.replaceChildren(iframe);
+      player.classList.add("is-playing");
+      player.querySelector(".player-bar")?.remove();
+      // Remplace le lien par un conteneur neutre pour que les clics restent dans la vidéo
+      const box = document.createElement("div");
+      box.className = player.className;
+      box.append(...player.childNodes);
+      player.replaceWith(box);
+    });
   });
 
   /* ---------- Year ---------- */
