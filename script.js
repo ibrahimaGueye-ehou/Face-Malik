@@ -17,6 +17,30 @@ document.addEventListener("DOMContentLoaded", () => {
     a.href = CONFIG.youtubeUrl;
   });
 
+  /* ---------- Lecteur vidéo (chargé au clic) ---------- */
+  document.querySelectorAll(".js-player").forEach((player) => {
+    player.addEventListener("click", (e) => {
+      if (player.classList.contains("is-playing")) return;
+      e.preventDefault();
+      const id = player.dataset.videoId;
+      const screen = player.querySelector(".player-screen");
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = "FACE À MALIK — épisode";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      screen.replaceChildren(iframe);
+      player.classList.add("is-playing");
+      player.querySelector(".player-bar")?.remove();
+      // Remplace le lien par un conteneur neutre pour que les clics restent dans la vidéo
+      const box = document.createElement("div");
+      box.className = player.className;
+      box.append(...player.childNodes);
+      player.replaceWith(box);
+    });
+  });
+
   /* ---------- Year ---------- */
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
