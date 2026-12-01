@@ -5,7 +5,7 @@
    e-mail qui recevra les propositions d'invités.
    ========================================================================== */
 const CONFIG = {
-  youtubeUrl: "https://www.youtube.com/", // ex. "https://www.youtube.com/@FaceAMalik"
+  youtubeUrl: "https://www.youtube.com/@faceamaliklepodcast",
   contactEmail: "contact@example.com",     // ex. "contact@faceamalik.fr"
 };
 
